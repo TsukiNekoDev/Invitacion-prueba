@@ -10,10 +10,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet">
 </head>
 <body>
-    <video id="background-video" autoplay muted loop>
-      <source src="./assets/media/kpop-demon-hunters.mp4" type="video/mp4">
-        Tu navegador no soporta videos en HTML5.
-    </video>
+    <!-- Video para escritorio -->
+  <video id="video-escritorio" autoplay muted loop playsinline>
+    <source src="assets/media/kpop-demon-hunters.mp4" type="video/mp4">
+  </video>
+
+  <!-- Video para móvil -->
+  <video id="video-movil" autoplay muted loop playsinline>
+    <source src="assets/media/kpop-demon-hunters.720x1280.mp4" type="video/mp4">
+  </video>
+
 
   <div class="overlay">
     <h1 class="anim-text">✨ ¡ Juntos brillamos más fuerte ! ✨</h1>

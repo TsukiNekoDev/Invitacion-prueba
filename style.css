@@ -3,11 +3,10 @@ html, body {
   padding: 0;
   width: 100vw;
   height: 100vh;
-  overflow: hidden; /* 👈 Esto elimina cualquier scroll */
+  overflow: hidden; /* elimina cualquier scroll */
 }
 
 body {
-  margin: 0;
   font-family: "Michroma", sans-serif;
   color: white;
   text-align: center;
@@ -15,7 +14,8 @@ body {
   background-color: #000;
 }
 
-#background-video {
+/* Video de escritorio */
+#video-escritorio {
   position: fixed;
   top: 0;
   left: 0;
@@ -27,11 +27,37 @@ body {
   animation: slowZoom 20s ease-in-out infinite alternate;
 }
 
+/* Video para móviles */
+#video-movil {
+  display: none; /* oculto por defecto */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: -1;
+  filter: brightness(0.6);
+  animation: slowZoom 20s ease-in-out infinite alternate;
+}
+
+/* Mostrar video móvil en pantallas pequeñas */
+@media screen and (max-width: 768px) {
+  #video-escritorio {
+    display: none;
+  }
+  #video-movil {
+    display: block;
+  }
+}
+
+/* Animación de zoom */
 @keyframes slowZoom {
   from { transform: scale(1); }
   to { transform: scale(1.1); }
 }
 
+/* Overlay de contenido */
 .overlay {
   background-color: rgba(0, 0, 0, 0.6);
   padding: 20px;
@@ -42,12 +68,12 @@ body {
   align-items: center;
 }
 
+/* Animación de texto */
 .anim-text {
   opacity: 0;
   transform: translateY(30px);
   animation: fadeUp 1s forwards;
 }
-
 .anim-text:nth-child(1) { animation-delay: 0.5s; }
 .anim-text:nth-child(2) { animation-delay: 1s; }
 .anim-text:nth-child(3) { animation-delay: 1.5s; }
@@ -56,6 +82,7 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* Botones */
 .boton {
   margin: 10px;
   padding: 12px 20px;
@@ -68,12 +95,12 @@ body {
   box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
   transition: all 0.3s;
 }
-
 .boton:hover {
   transform: scale(1.1);
   box-shadow: 0 0 20px #fff;
 }
 
+/* Confeti */
 .confeti {
   position: fixed;
   top: -10px;
@@ -83,7 +110,6 @@ body {
   opacity: 0.9;
   animation: caerConfeti linear forwards;
 }
-
 @keyframes caerConfeti {
   to {
     transform: translateY(110vh) rotate(720deg);
@@ -97,6 +123,7 @@ body {
   50% { filter: brightness(0); }
 }
 
+/* Botón de música */
 #btnMusica {
   font-size: 1em;
   background: linear-gradient(45deg, #e62429, #92278f);
@@ -108,7 +135,6 @@ body {
   box-shadow: 0 0 15px rgba(255,255,255,0.5);
   transition: transform 0.2s, box-shadow 0.2s;
 }
-
 #btnMusica:hover {
   transform: scale(1.2);
   box-shadow: 0 0 25px rgba(255,255,255,0.8);
