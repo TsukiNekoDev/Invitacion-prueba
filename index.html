@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Invitación Fiesta K-POP Demon Hunters</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet">
+</head>
+<body>
+    <video id="background-video" autoplay muted loop>
+      <source src="./assets/media/kpop-demon-hunters.mp4" type="video/mp4">
+        Tu navegador no soporta videos en HTML5.
+    </video>
+
+  <div class="overlay">
+    <h1 class="anim-text">✨ ¡ Juntos brillamos más fuerte ! ✨</h1>
+    <p class="anim-text">Te invitamos a celebrar el cumpleaños de <b>Juanita</b> y pasar juntos un momento mágico</p>
+    <p class="anim-text">🗓️ <b>23 de Octubre</b><br>
+       ⏰ <b>4:00 PM</b><br>
+       📍 <b>Salon Eventos Infantiles Happy Party</b></p>
+
+    <div class="buttons">
+      <button class="boton" onclick="mostrarMapa()">📌 Ver Ubicación</button>
+      <button class="boton" onclick="activarConfeti()">✨ Magia!!!</button>
+      <!--<button class="boton" onclick="toggleMusica()">🎶 Golden</button>-->
+    </div>
+    <button id="btnMusica" class="boton">🔇</button>
+  </div>
+
+  <audio id="musicaFondo" loop>
+    <source src="./assets/media/golden.mp3" type="audio/mpeg">
+  </audio>
+
+  <audio id="sonidoChasquido">
+    <source src="./assets/media/sfx-impact5.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
